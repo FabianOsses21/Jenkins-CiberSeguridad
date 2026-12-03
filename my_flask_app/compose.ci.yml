@@ -1,0 +1,16 @@
+services:
+  app:
+    image: ${APP_IMAGE:?Defina APP_IMAGE}
+    environment:
+      SECRET_KEY: ci-local-session-key-for-ephemeral-tests-only
+      COOKIE_SECURE: 'false'
+    tmpfs:
+      - /data:uid=10001,gid=10001,mode=0700
+  zap:
+    image: ghcr.io/zaproxy/zaproxy:stable
+    user: zap
+    volumes:
+      - ./reports:/zap/wrk:rw
+      - ./monitoring/zap-rules.tsv:/zap/wrk/zap-rules.tsv:ro
+    command: ["zap-baseline.py", "-t", "http://app:8000/login", "-m", "1", "-J", "zap.json", "-c", "zap-rules.tsv", "-I"]
+

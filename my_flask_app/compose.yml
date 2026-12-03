@@ -1,0 +1,43 @@
+services:
+  app:
+    image: ${APP_IMAGE:?Defina APP_IMAGE}
+    environment:
+      SECRET_KEY: ${APP_SECRET_KEY:?Defina APP_SECRET_KEY}
+      COOKIE_SECURE: 'true'
+    ports:
+      - "127.0.0.1:8000:8000"
+    restart: unless-stopped
+    volumes:
+      - app-data:/data
+    networks: [application, metrics]
+  prometheus:
+    image: prom/prometheus:v3.16.0
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/rules.yml:/etc/prometheus/rules.yml:ro
+      - prometheus-data:/prometheus
+    restart: unless-stopped
+    networks: [metrics]
+  grafana:
+    image: grafana/grafana:13.3.2
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?Defina GRAFANA_ADMIN_PASSWORD}
+      GF_USERS_ALLOW_SIGN_UP: 'false'
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    restart: unless-stopped
+    networks: [metrics, dashboard]
+volumes:
+  app-data:
+  grafana-data:
+  prometheus-data:
+networks:
+  application:
+  metrics:
+    internal: true
+  dashboard:
+

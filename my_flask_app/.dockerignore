@@ -1,0 +1,7 @@
+**
+!requirements.txt
+!vulnerable_app.py
+!create_db.py
+!serve.py
+!tests/
+!tests/*.py

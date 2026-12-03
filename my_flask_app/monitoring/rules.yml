@@ -1,0 +1,18 @@
+groups:
+  - name: flask
+    rules:
+      - alert: FlaskMetricsUnavailable
+        expr: up{job="flask"} == 0
+        for: 1m
+        annotations:
+          summary: Prometheus no puede obtener métricas de Flask
+      - alert: RepeatedAuthenticationFailures
+        expr: sum(increase(flask_http_requests_total{status=~"401|429"}[5m])) >= 10
+        for: 1m
+        annotations:
+          summary: Aumento de rechazos y límites de autenticación
+      - alert: FlaskServerErrors
+        expr: sum(increase(flask_http_requests_total{status=~"5.."}[5m])) >= 5
+        for: 1m
+        annotations:
+          summary: Aumento de errores 5xx

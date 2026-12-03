@@ -1,0 +1,9 @@
+10010	FAIL	Cookie HttpOnly
+10020	FAIL	Protección contra clickjacking
+10021	FAIL	X-Content-Type-Options
+10038	FAIL	Content Security Policy
+10054	FAIL	Cookie SameSite
+10055	FAIL	Content Security Policy inválida
+10063	FAIL	Permissions Policy
+10202	FAIL	Token CSRF
+90004	FAIL	Cross-Origin-Embedder-Policy
