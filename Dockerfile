@@ -1,4 +1,4 @@
-FROM python:3.13-slim AS runtime
+FROM python:3.15-slim AS runtime
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 DB_PATH=/data/database.db
 WORKDIR /app
 RUN useradd --uid 10001 --create-home flaskapp && install -d -o flaskapp -g flaskapp /data
